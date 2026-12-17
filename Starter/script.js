@@ -1,39 +1,50 @@
-"use strict";
+'use strict'
 
-let stickers = [
-    "Kukiriniarz", "Sigma", "Patryk Kapustycka", "Płakał", "Lider", "Kaucja", "67", "Nesti", "XD", "Spływaj", "I do pieca", "nie pojem"
-]
+let attempts = 0;
 
-function drawSticker(){
-    let index = Math.floor(Math.random() * stickers.length);
-    return stickers[index];
-}
-
-function drawRank(){
-    let roll = Math.random()
-    if (roll < 0.05) return "Legendarna";
-    if (roll < 0.2) return "Epicka";
-    if (roll < 0.4) return "Rzadka";
-    return "Zwykła";
-}
+let passwordInput = document.getElementById("password-input");
+let checkBtn = document.getElementById("check-btn");
+let message = document.getElementById("message");
+let secret = document.getElementById("secret");
 
 
-let counter = 0;
-let table = document.getElementById("album");
+checkBtn.addEventListener("click", function () {
+    let password = passwordInput.value;
 
-function addToAlbum(){
-    let sticker = drawSticker();
-    let rank = drawRank();
-    console.log(sticker);
-    counter = counter + 1;
-    let row = table.insertRow();
-    row.insertCell().textContent = counter;
-    row.insertCell().textContent = sticker;
-    row.insertCell().textContent = rank;
-    row.classList.add(rank);
-}
+    document.body.classList.remove("granted", "denied")
+
+    if (password === "agent007") {
+        message.textContent = "git";
+        secret.classList.remove("hidden");
+        document.body.classList.add("granted");
+      } else {
+        attempts += 1;
+        message.textContent = "ha źle! Próba: " + attempts; 
+        secret.classList.add("hidden");
+        document.body.classList.add("denied");
+      }
+});
 
 
+let captchaInput = document.getElementById("captcha-input");
+let captchaBtn = document.getElementById("captcha-btn");
+let captchaMessage = document.getElementById("captcha-message");
 
-let btn  = document.getElementById("draw-btn");
-btn.addEventListener("click", addToAlbum);
+captchaBtn.addEventListener("click", function () {
+let captcha = Number(captchaInput.value)
+if (captcha > 10) {
+	captchaMessage.textContent = "Captcha poprawna!";
+	captchaMessage.classList.remove("error");
+	captchaMessage.classList.add("success");
+  } else {
+	captchaMessage.textContent = "Captcha niepoprawna!";
+	captchaMessage.classList.remove("success");
+	captchaMessage.classList.add("error");
+  }
+});
+
+captchaInput.addEventListener("keydown", function (event) {
+  if (event.key === "Enter") {
+	captchaBtn.click();
+  }
+});
